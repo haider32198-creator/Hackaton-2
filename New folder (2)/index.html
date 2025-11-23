@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social Media App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div id="signupPage" class="page active">
+    <h2>Signup</h2>
+    <input id="signupName" type="text" placeholder="Full Name">
+    <input id="signupEmail" type="email" placeholder="Email">
+    <input id="signupPass" type="password" placeholder="Password">
+    <button onclick="signup()">Signup</button>
+
+    <p>Already have an account? <span class="link" onclick="showLogin()">Login</span></p>
+</div>
+<div id="loginPage" class="page">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <p>Don't have an account? <span class="link" onclick="showSignup()">Signup</span></p>
+</div>
+<div id="feedPage" class="page">
+
+    <header>
+        <h2>Mini Social App</h2>
+        <span id="welcomeUser"></span>
+        <button id="logoutBtn" onclick="logout()">Logout</button>
+    </header>
+    <div class="search-sort">
+        <input id="searchInput" type="text" placeholder="Search posts..." onkeyup="searchPosts()">
+        
+        <select id="sortSelect" onchange="sortPosts()">
+            <option value="latest">Latest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="likes">Most Liked</option>
+        </select>
+    </div>
+    <div class="create-post">
+        <textarea id="postText" placeholder="What's on your mind?"></textarea>
+        <input id="postImage" type="text" placeholder="Image URL (optional)">
+        <button onclick="createPost()">Post</button>
+    </div>
+    <div id="feed"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
